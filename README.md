@@ -1,58 +1,63 @@
-# Hinstop — Hindi Text Preprocessor & Sentiment Analyzer
-Hinstop is a Python module for Hindi text preprocessing that combines stopword removal with lightweight sentiment scoring. Designed for developers and researchers working on Indic NLP, Hinstop offers an extensible interface similar to nltk or indicNLP, with additional support for custom stopword and sentiment lexicons.
+# VibeHindi — Hindi Text Processing & Sentiment Analysis Toolkit
 
-✨ Features
-  1. Stopword Removal — Remove common Hindi stopwords using a curated list.
+VibeHindi is a lightweight Python toolkit designed for preprocessing Hindi text and performing basic sentiment analysis. It simplifies common NLP tasks such as stopword filtering and sentiment scoring, making it useful for developers and researchers working with Indic language data.
 
-  2. Custom Stopword Lists — Load your own stopwords for domain-specific filtering.
-
-  3. Sentiment Scoring — Match positive and negative words to compute simple sentiment scores.
-
-  4. Stopword Coverage — Estimate how noisy a text is based on stopword density.
-
-  5. Modular Design — Use StopwordRemover or Analyzer classes independently.
-
-  6. Plug-and-Play — Integrates well into any preprocessing pipeline.
+The library is modular and flexible, allowing users to customize stopword sets and sentiment lexicons according to their specific use cases.
 
 ---
-# 📦 Installation
 
-## Clone the repository:
-    git clone https://github.com/vansh-py04/hinstop.git
-    cd hinstop
+## 🚀 Key Features
+
+- **Stopword Filtering** — Eliminates frequently used Hindi words that do not contribute much meaning to text analysis.  
+- **Custom Vocabulary Support** — Allows users to define their own stopword lists for domain-specific tasks.  
+- **Sentiment Evaluation** — Identifies positive and negative words to generate a simple sentiment score.  
+- **Text Noise Estimation** — Measures the proportion of stopwords to understand text quality.  
+- **Modular Components** — Use preprocessing and sentiment analysis independently or together.  
+- **Easy Integration** — Designed to plug into larger NLP or ML pipelines seamlessly.  
+
+---
+
+## 📦 Setup Instructions
+
+### Clone the repository
+
+```bash
+git clone https://github.com/shantanudel/VibeHindi.git
+cd VibeHindi
 ---
 ## Example : Analyzing Hindi Text
 ````
-from Hinstop.processor import Analyzer
+from VibeHindi.processor import Analyzer
 
-text = "यह एक बहुत अच्छा दिन है लेकिन थोड़ी परेशानी भी थी।"
-positive = ["अच्छा", "शानदार"]
-negative = ["परेशानी", "खराब"]
+sample_text = "यह एक बहुत अच्छा दिन है लेकिन थोड़ी परेशानी भी थी।"
 
-analyzer = Analyzer(method="default", positive_words=positive, negative_words=negative)
-result = analyzer.analyze(text)
+positive_words = ["अच्छा", "शानदार"]
+negative_words = ["परेशानी", "खराब"]
 
-print(result)
+tool = Analyzer(method="default", positive_words=positive_words, negative_words=negative_words)
+
+output = tool.analyze(sample_text)
+
+print(output)
 ````
 
 ## Output
 
 ````
 {
-  'cleaned': 'अच्छा दिन थोड़ी परेशानी थी।',
-  'coverage': 0.5,
-  'sentiment': {
-    'Score': 0.5,
-    'Label': 'neutral',
-    'Positive Count': 1,
-    'Negative Count': 1
+ { "cleaned": "अच्छा दिन थोड़ी परेशानी थी।",
+  "coverage": 0.5,
+  "sentiment": {
+    "Score": 0.5,
+    "Label": "neutral",
+    "Positive Count": 1,
+    "Negative Count": 1
   }
 }
-````
 
 
 ---
-# Functionality Overview
+# Core Functionalities
 
 | Method                       | Description                                                                 |
 | ---------------------------- | --------------------------------------------------------------------------- |
@@ -67,7 +72,5 @@ print(result)
 
 
 ---
-# Credits :
-Built by [Yuganter Pratap ](https://www.linkedin.com/in/yuganter-pratap-a3a719254/)
 
 Shoutout to [Gene Diaz](https://github.com/stopwords-iso/stopwords-hi/blob/master/stopwords-hi.txt) for the StopWord list.
